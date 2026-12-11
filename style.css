@@ -1,32 +1,43 @@
 :root {
-    --primary-color: #bf7635;
-    --secondary-color: #f4ead6;
-    --text-dark: #333;
+    --primary-color: #000000; /* Black like the design */
+    --accent-color: #6ca331; /* Green from the design */
+    --bg-color: #f8f9fa;
+    --text-dark: #222;
     --text-light: #666;
     --white: #ffffff;
-    --border-color: #ddd;
+    --border-color: #eaeaea;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background-color: var(--secondary-color);
+    background-color: var(--bg-color);
     color: var(--text-dark);
 }
 
-/* Navigation Header */
+/* --- CRITICAL FIX: HIDE ALL SECTIONS BY DEFAULT --- */
+.view-section {
+    display: none; 
+    min-height: 80vh;
+}
+/* ONLY SHOW THE ACTIVE SECTION */
+.view-section.active {
+    display: block; 
+}
+
+/* --- NAVIGATION --- */
 nav {
     background-color: var(--white);
-    padding: 1rem 2rem;
+    padding: 1.5rem 4rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -34,124 +45,181 @@ nav {
 
 .logo {
     font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    font-family: serif;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.logo span {
+    color: var(--accent-color);
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 2rem;
 }
 
 .nav-links button {
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
     color: var(--text-dark);
-    font-weight: 600;
+    transition: color 0.3s;
 }
 
 .nav-links button:hover {
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
-/* Admin & Logout Buttons */
-.admin-btn {
-    background-color: var(--primary-color) !important;
-    color: white !important;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+.nav-btn {
+    border: 2px solid var(--text-dark) !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 30px !important;
 }
 
-.admin-btn:hover {
-    background-color: #a35f28 !important;
+.nav-btn:hover {
+    background-color: var(--text-dark);
+    color: var(--white) !important;
 }
 
 .logout-btn {
     background-color: #d9534f !important;
+    border-color: #d9534f !important;
     color: white !important;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-}
-
-.logout-btn:hover {
-    background-color: #c9302c !important;
 }
 
 .hidden {
     display: none !important;
 }
 
-/* Views (Crucial for fixing the layout) */
-.view-section {
-    display: none; /* Hides all sections by default */
-    padding: 2rem;
+/* --- HOME HERO SECTION (Pinterest Style) --- */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     max-width: 1200px;
-    margin: 0 auto;
-    min-height: 80vh;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    gap: 4rem;
 }
 
-.view-section.active {
-    display: block; /* Only shows the section with the 'active' class */
+.hero-text {
+    flex: 1;
 }
 
-/* Home */
-.hero {
-    text-align: center;
-    padding: 4rem 1rem;
-    background: url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
-    border-radius: 10px;
-    color: white;
+.chef-special {
+    color: #d9534f; /* Red accent */
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+.btn-primary {
+    background-color: var(--text-dark);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Hero Image Setup */
+.hero-image-wrapper {
+    flex: 1;
     position: relative;
-    overflow: hidden;
-    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
 }
 
-.hero::before {
-    content: '';
+/* The black organic background shape */
+.hero-image-bg {
     position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
     z-index: 1;
+    transition: all 0.5s ease-in-out;
 }
 
-.hero-content {
+.hero-image {
     position: relative;
     z-index: 2;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 50%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: float 6s ease-in-out infinite;
 }
 
-.hero h1 {
-    font-family: serif;
-    font-size: 3rem;
-    color: var(--primary-color);
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-    margin-bottom: 1rem;
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
 }
 
-/* Menu */
-.menu-title {
-    font-family: serif;
-    color: var(--primary-color);
+/* --- MENU SECTION --- */
+.section-header {
     text-align: center;
+    margin: 4rem 0 2rem 0;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
 }
 
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
-    margin-top: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 4rem auto;
+    padding: 0 2rem;
 }
 
 .menu-category h3 {
-    font-family: serif;
-    color: var(--primary-color);
+    font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
-    border-bottom: 2px solid var(--primary-color);
-    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--text-dark);
     padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .menu-item {
@@ -162,20 +230,66 @@ nav {
     border-bottom: 1px dashed #ddd;
 }
 
-.menu-item-info h4 { font-size: 1rem; }
 .menu-item-price {
-    font-weight: bold;
-    color: var(--primary-color);
+    font-weight: 600;
+    color: var(--accent-color);
 }
 
-/* Login Box */
-.login-box { max-width: 400px; }
+/* --- GENERAL CARDS & FORMS --- */
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
 
-/* Admin Layout */
+.login-box {
+    max-width: 450px;
+    margin: 5rem auto;
+    padding: 0 1rem;
+}
+
+.login-card h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: #fff;
+}
+
+/* --- ADMIN DASHBOARD --- */
+#admin-dashboard {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
 .admin-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin-bottom: 2rem;
 }
 
@@ -187,107 +301,72 @@ nav {
 
 @media (max-width: 900px) {
     .admin-layout { grid-template-columns: 1fr; }
-}
-
-.card {
-    background: var(--white);
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.form-group { margin-bottom: 1rem; }
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-.form-group input,
-.form-group select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    font-size: 1rem;
+    .hero-container { flex-direction: column; text-align: center; }
+    .hero-text h1 { font-size: 3rem; }
+    .hero-text p { margin: 0 auto 2rem auto; }
 }
 
 .total-box {
-    background: #eee;
-    padding: 10px;
-    border-radius: 5px;
+    background: #f0f0f0;
+    padding: 1rem;
+    border-radius: 8px;
 }
 
 .total-box input {
     border: none;
     background: transparent;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 1.2rem;
 }
-
-.btn-primary {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    cursor: pointer;
-    width: 100%;
-    font-weight: bold;
-    margin-top: 1rem;
-}
-
-.btn-primary:hover { background-color: #a35f28; }
 
 /* Calendar */
 .calendar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
+    gap: 8px;
 }
 
 .calendar-day-header {
     text-align: center;
-    font-weight: bold;
+    font-weight: 600;
     font-size: 0.8rem;
     color: var(--text-light);
 }
 
 .calendar-day {
-    background: #f9f9f9;
-    min-height: 80px;
-    padding: 5px;
-    border: 1px solid #eee;
-    font-size: 0.8rem;
-    position: relative;
+    background: #fafafa;
+    min-height: 90px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
 }
 
 .calendar-day.empty { background: transparent; border: none; }
 
 .calendar-date-num {
-    font-weight: bold;
+    font-weight: 600;
     margin-bottom: 5px;
     display: block;
 }
 
 .calendar-order-badge {
-    background-color: var(--primary-color);
+    background-color: var(--accent-color);
     color: white;
-    padding: 2px 4px;
-    border-radius: 3px;
+    padding: 3px 6px;
+    border-radius: 4px;
     font-size: 0.7rem;
     display: block;
-    margin-bottom: 2px;
-    overflow: hidden;
+    margin-bottom: 4px;
     white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
 }
 
@@ -300,21 +379,20 @@ nav {
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
 th, td {
     text-align: left;
     padding: 1rem;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
 }
 
-th { background-color: #f8f8f8; font-weight: 600; }
+th {
+    background-color: #fafafa;
+    font-weight: 600;
+}
 
 .total-price {
-    font-weight: bold;
-    color: var(--primary-color);
+    font-weight: 600;
+    color: var(--accent-color);
 }
