@@ -3,73 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Helen's Savory Delights - Order System</title>
-    <!-- Link to CSS -->
+    <title>Helen's Savory Delights</title>
+    <!-- Google Fonts for the elegant look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- Navigation Header -->
     <nav>
-        <div class="logo">Helen's Savory Delights</div>
+        <div class="logo">Helen's <span>Delights</span></div>
         <div class="nav-links">
             <button id="nav-home" onclick="showSection('home')">Home</button>
             <button id="nav-menu" onclick="showSection('menu')">Menu</button>
-            
-            <!-- Admin Login Button (Shows for Public) -->
-            <button id="btn-admin-login" class="admin-btn" onclick="showSection('admin-login')">Admin Login</button>
-            
-            <!-- Logout Button (Hidden until logged in) -->
-            <button id="btn-logout" class="logout-btn hidden" onclick="logout()">Logout</button>
+            <button id="btn-admin-login" class="nav-btn hidden" onclick="showSection('admin-login')">Admin Login</button>
+            <button id="btn-logout" class="nav-btn logout-btn hidden" onclick="logout()">Logout</button>
         </div>
     </nav>
 
-    <!-- HOME VIEW (Visible to Public) -->
+    <!-- HOME VIEW -->
     <section id="home" class="view-section active">
-        <div class="hero">
-            <div class="hero-content">
-                <h1>Helen's Savory Delights</h1>
-                <p>Delicious pasta, savory viands, and sweet treats.</p>
+        <div class="hero-container">
+            <!-- Left Side: Text -->
+            <div class="hero-text">
+                <span class="chef-special">CHEF'S SPECIAL</span>
+                <h1>Freshness<br>in every bite</h1>
+                <p>Delicious pasta, savory viands, and sweet treats made fresh daily. Experience the savory delights of Helen's kitchen.</p>
+                <button class="btn-primary" onclick="showSection('menu')">View Our Menu</button>
             </div>
-        </div>
-        <div style="text-align:center; padding:2rem;">
-            <h2>Welcome to Our Kitchen</h2>
-            <p>We serve freshly prepared meals daily. Please check our menu.</p>
+            
+            <!-- Right Side: Image -->
+            <div class="hero-image-wrapper">
+                <div class="hero-image-bg"></div>
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fresh Salad Bowl" class="hero-image">
+            </div>
         </div>
     </section>
 
-    <!-- MENU VIEW (Visible to Public) -->
+    <!-- MENU VIEW -->
     <section id="menu" class="view-section">
-        <h1 class="menu-title">Our Menu</h1>
+        <div class="section-header">
+            <h2>Our Menu</h2>
+            <p>Freshly prepared for you</p>
+        </div>
         <div class="menu-grid">
-            <div class="menu-category">
+            <div class="menu-category card">
                 <h3>PASTA</h3>
                 <div id="menu-pasta"></div>
             </div>
-            <div class="menu-category">
+            <div class="menu-category card">
                 <h3>VIAND</h3>
                 <div id="menu-viand"></div>
             </div>
-            <div class="menu-category">
+            <div class="menu-category card">
                 <h3>TREATS</h3>
                 <div id="menu-treats"></div>
             </div>
         </div>
     </section>
 
-    <!-- ADMIN LOGIN VIEW (Visible to Public) -->
+    <!-- ADMIN LOGIN VIEW -->
     <section id="admin-login" class="view-section login-box">
-        <div class="card">
-            <h2 style="text-align:center; margin-bottom:1.5rem;">Admin Access</h2>
+        <div class="card login-card">
+            <h2>Admin Access</h2>
+            <p style="text-align:center; margin-bottom: 1.5rem; color: #666; font-size: 0.9rem;">Enter password to manage orders</p>
             <div class="form-group">
-                <label>Password</label>
                 <input type="password" id="admin-pass" placeholder="Enter admin123" onkeypress="handleEnter(event)">
             </div>
-            <button class="btn-primary" onclick="login()">Login</button>
+            <button class="btn-primary full-width" onclick="login()">Login</button>
         </div>
     </section>
 
-    <!-- ADMIN DASHBOARD VIEW (Hidden from Public) -->
+    <!-- ADMIN DASHBOARD VIEW -->
     <section id="admin-dashboard" class="view-section">
         <div class="admin-header">
             <h2>Admin Dashboard</h2>
@@ -118,7 +126,7 @@
                         <label>Total Amount</label>
                         <input type="text" id="totalAmount" readonly>
                     </div>
-                    <button type="submit" class="btn-primary">Add Order</button>
+                    <button type="submit" class="btn-primary full-width">Add Order</button>
                 </form>
             </div>
 
@@ -152,7 +160,6 @@
         </div>
     </section>
 
-    <!-- Link to JS -->
     <script src="js/script.js"></script>
 </body>
 </html>
