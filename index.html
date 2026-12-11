@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helen's Savory Delights - Order System</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav>
+        <div class="logo">Helen's Savory Delights</div>
+        <div class="nav-links">
+            <button id="nav-home" onclick="showSection('home')">Home</button>
+            <button id="nav-menu" onclick="showSection('menu')">Menu</button>
+            
+            <!-- Admin Login Button (Shows for Public) -->
+            <button id="btn-admin-login" class="admin-btn" onclick="showSection('admin-login')">Admin Login</button>
+            
+            <!-- Logout Button (Hidden until logged in) -->
+            <button id="btn-logout" class="logout-btn hidden" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- HOME VIEW (Visible to Public) -->
+    <section id="home" class="view-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Helen's Savory Delights</h1>
+                <p>Delicious pasta, savory viands, and sweet treats.</p>
+            </div>
+        </div>
+        <div style="text-align:center; padding:2rem;">
+            <h2>Welcome to Our Kitchen</h2>
+            <p>We serve freshly prepared meals daily. Please check our menu.</p>
+        </div>
+    </section>
+
+    <!-- MENU VIEW (Visible to Public) -->
+    <section id="menu" class="view-section">
+        <h1 class="menu-title">Our Menu</h1>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>PASTA</h3>
+                <div id="menu-pasta"></div>
+            </div>
+            <div class="menu-category">
+                <h3>VIAND</h3>
+                <div id="menu-viand"></div>
+            </div>
+            <div class="menu-category">
+                <h3>TREATS</h3>
+                <div id="menu-treats"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN LOGIN VIEW (Visible to Public) -->
+    <section id="admin-login" class="view-section login-box">
+        <div class="card">
+            <h2 style="text-align:center; margin-bottom:1.5rem;">Admin Access</h2>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="admin-pass" placeholder="Enter admin123" onkeypress="handleEnter(event)">
+            </div>
+            <button class="btn-primary" onclick="login()">Login</button>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW (Hidden from Public) -->
+    <section id="admin-dashboard" class="view-section">
+        <div class="admin-header">
+            <h2>Admin Dashboard</h2>
+        </div>
+
+        <div class="admin-layout">
+            <!-- Order Form -->
+            <div class="card">
+                <h3>Create New Order</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Order Date</label>
+                        <input type="date" id="orderDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName" required placeholder="Juan Dela Cruz">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Item</label>
+                        <select id="orderItem" required onchange="updatePrice()">
+                            <option value="" disabled selected>Select an item</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex; gap:10px;">
+                        <div style="flex:1;">
+                            <label>Size</label>
+                            <select id="orderSize">
+                                <option value="Regular">Regular</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Large">Large</option>
+                                <option value="Solo">Solo</option>
+                                <option value="Family">Family</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;">
+                            <label>Quantity</label>
+                            <input type="number" id="orderQty" min="1" value="1" required onchange="calcTotal()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Unit (₱)</label>
+                        <input type="number" id="orderPrice" readonly>
+                    </div>
+                    <div class="form-group total-box">
+                        <label>Total Amount</label>
+                        <input type="text" id="totalAmount" readonly>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Order</button>
+                </form>
+            </div>
+
+            <!-- Calendar -->
+            <div class="card">
+                <div class="calendar-header">
+                    <h3>Order Calendar</h3>
+                    <div id="currentMonthDisplay"></div>
+                </div>
+                <div class="calendar-grid" id="calendar"></div>
+            </div>
+
+            <!-- Order List -->
+            <div class="card table-container">
+                <h3>Order List</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Item</th>
+                            <th>Size</th>
+                            <th>Qty</th>
+                            <th>Total (₱)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Link to JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
